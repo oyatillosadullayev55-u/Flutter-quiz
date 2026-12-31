@@ -20,8 +20,10 @@ class _QuizScreenState extends State<QuizScreen> {
   final StorageService _storageService = StorageService();
   int currentQuestionIndex = 0;
   int score = 0;
+  bool _finishing = false;
 
   void _answerQuestion(int selectedIndex) async {
+    if (_finishing) return;
     if (selectedIndex == widget.topic.questions[currentQuestionIndex].correctIndex) {
       score++;
     }
@@ -31,13 +33,26 @@ class _QuizScreenState extends State<QuizScreen> {
         currentQuestionIndex++;
       });
     } else {
+      _finishing = true;
       final passed = score == widget.topic.questions.length;
 
       if (passed) {
-        await _storageService.saveCompletedTopic(widget.topic.id);
+        try {
+          await _storageService.saveCompletedTopic(widget.topic.id);
+        } catch (_) {
+          if (!mounted) return;
+          _finishing = false;
+          score--;
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Natija saqlanmadi. Qayta urinib ko‘ring.')),
+          );
+          return;
+        }
+        if (!mounted) return;
         widget.onCompleted();
       }
 
+      if (!mounted) return;
       showDialog(
         context: context,
         barrierDismissible: false,

@@ -1058,7 +1058,7 @@ class _QuizScreenState extends State<QuizScreen> {
                         ),
                       ),
                       Text(
-                        '${_state.difficulty}',
+                        _state.difficulty,
                         style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 12,
@@ -1245,7 +1245,7 @@ class TopicsScreen extends StatelessWidget {
                   return ListView.separated(
                     padding: const EdgeInsets.all(20),
                     itemCount: allQuizzes.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (_, i) {
                       final quiz = allQuizzes[i];
                       final total = QuestionBank.byCategory(quiz.category)
@@ -1455,7 +1455,7 @@ class HomeScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     scrollDirection: Axis.horizontal,
                     itemCount: allQuizzes.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 12),
+                    separatorBuilder: (_, _) => const SizedBox(width: 12),
                     itemBuilder: (_, i) {
                       final quiz = allQuizzes[i];
                       final total = QuestionBank.byCategory(quiz.category)
@@ -1534,7 +1534,7 @@ class _DailyQuizCard extends StatelessWidget {
               width: 70,
               height: 80,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.25),
+                color: Colors.white.withValues(alpha: 0.25),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: const Icon(
