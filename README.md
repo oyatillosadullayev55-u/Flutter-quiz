@@ -1,17 +1,25 @@
-# flutter_quiz
+# Flutter Quiz
 
-A new Flutter project.
+Flutter va Dart bo‘yicha o‘zbekcha mashqlar. 38 mavzu, 535 savol, kunlik aralash test va vaqtli savollar mavjud. Har bir javobdan keyin natija qurilmada saqlanadi.
 
-## Getting Started
+## Ishga tushirish
 
-This project is a starting point for a Flutter application.
+Dart 3.13.4 yoki unga mos yangiroq 3.x versiyali Flutter SDK kerak.
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter pub get
+flutter test
+flutter analyze
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Kod bo‘yicha yo‘l
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- [Savollar](lib/data/question_bank.dart) ichida mavzu identifikatori barqaror va noyob bo‘lishi kerak. To‘g‘ri variant indeksi noldan boshlanadi.
+- [Ilova holati](lib/state/app_state.dart) javoblar, kunlik maqsad va mavzu bo‘yicha davom etish nuqtasini boshqaradi. Eski quiz_state_v1 kaliti saqlangan.
+- [Asosiy ekranlar](lib/main.dart) mavzuni tanlash, savolga javob berish va natijadan qayta boshlashni boshqaradi.
+- [Testlar](test/quiz_test.dart) javob indekslari, buzilgan saqlash ma’lumoti va natijadan qayta boshlashni tekshiradi.
+
+Bir savolga Easy rejimida 30, Medium rejimida 20, Hard rejimida 10 soniya ajratiladi. Vaqt tugashi xato javob hisoblanadi. Mavzu davom ettirilganda yakuniy foiz shu urinishda ko‘rilgan savollar bo‘yicha hisoblanadi.
+
+Natijalar SharedPreferences orqali faqat shu qurilmada saqlanadi. Bulutli sinxronlash yo‘q. Ilova ma’lumotlarini tozalash natijalarni ham o‘chiradi.
